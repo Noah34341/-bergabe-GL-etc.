@@ -24,10 +24,13 @@
 
     <div class="section-group" aria-label="Persönliche Informationen">
       <h3>Persönliche Informationen</h3>
+
        <label for="ausfuehrendeperson">Ausführende Person:</label>
        <input type="text" id="ausfuehrendeperson" placeholder="Bitte dein Namen / Dienstnummer reinschreiben..."> 
+
       <label for="name">Name:</label>
        <input type="text" id="name" placeholder="Max Mustermann" />
+
       <label for="dob">Geburtsdatum:</label>
       <input type="date" id="dob" />
       <p id="ageDisplay" style="margin-top: 0.5rem; font-weight: bold; color: #007bff;"></p>
@@ -900,10 +903,13 @@ function createmedList(containerId, items) {
     const wrapper = document.createElement("div");
     wrapper.className = "select-item";
     wrapper.innerHTML = `
-      <input type="checkbox" id="${containerId}_${index}" data-name="${item}">
-      <label for="${containerId}_${index}">${item}</label>
-      <input type="number" min="1" value="1" disabled>
-    `;
+  <div class="left-group">
+    <input type="checkbox" id="${containerId}_${index}" data-med="${item}">
+    <label for="${containerId}_${index}">${item}</label>
+  </div>
+  <input type="number" min="1" value="1" disabled>
+`;
+
     container.appendChild(wrapper);
   });
 
