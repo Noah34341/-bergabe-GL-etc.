@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkordnung</title>
+</head>
+<body>
+      <nav>
+        <a href="index.html">Start</a>
+        <a href="Übergabe.html">Übergabe</a>
+        <a href="stoppuhr.html">Stoppuhr</a>
+        <a href="dmo.html">DMO Listen</a>
+        <a href="danweisung.html">Dienstanweisungen</a>
+      </nav>
+
+      <h1>Parkordnung Suche</h1>
+
+<label for="vehicle">Fahrzeug eingeben:</label>
+<input type="text" id="vehicle" placeholder="z.B. HLF20">
+<button onclick="searchVehicle()">Suchen</button>
+
+<div class="result" id="result"></div>
+
+
+</body>
+</html>

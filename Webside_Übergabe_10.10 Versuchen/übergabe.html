@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Übergabe</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  
+  <nav>
+    <a href="index.html">Start</a>
+    <a href="stoppuhr.html">Stoppuhr</a>
+    <a href="dmo.html">DMO Listen</a>
+    <a href="parkord.html">Parkordnung</a>
+    <a href="danweisung.html">Dienstanweisungen</a>
+  </nav>
+  </main>
+
+
+  <h1>Medizinische Übergabe an das Klinikum</h1>
+  <form id="handoverForm" onsubmit="return false">
+
+    <div class="section-group" aria-label="Persönliche Informationen">
+      <h3>Persönliche Informationen</h3>
+       <label for="ausfuehrendeperson">Ausführende Person:</label>
+       <input type="text" id="ausfuehrendeperson" placeholder="Bitte dein Namen / Dienstnummer reinschreiben..."> 
+      <label for="name">Name:</label>
+       <input type="text" id="name" placeholder="Max Mustermann" />
+      <label for="dob">Geburtsdatum:</label>
+      <input type="date" id="dob" />
+      <p id="ageDisplay" style="margin-top: 0.5rem; font-weight: bold; color: #007bff;"></p>
+
+      <label for="gender">Geschlecht:</label>
+      <select id="gender">
+        <option value="" selected disabled hidden>Bitte auswählen...</option>
+        <option value="Männlich">Männlich</option>
+        <option value="Weiblich">Weiblich</option>
+        <option value="Divers">Divers</option>
+      </select>
+
+      <label for="unfallzeit">Zeitpunkt des Unfalls:</label>
+      <input type="time" id="unfallzeit" />
+    </div>
+
+    <div class="section-group" aria-label="Vitalwerte">
+      <h3>Vitalwerte</h3>
+      <label for="puls">Puls (/min):</label>
+      <input type="number" id="puls" min="0" placeholder="z.B. 90" />
+
+      <label for="rr">RR (mmHg):</label>
+      <input type="text" id="rr" placeholder="z.B. 120/80" />
+
+      <label for="spo2">SpO₂ (%):</label>
+      <input type="number" id="spo2" min="0" max="100" placeholder="z.B. 98" />
+
+      <label for="spo2">ETCO₂ (mmHg):</label>
+      <input type="number" id="etco2" min="0" placeholder="Es ist der CO² anteil von der Ausatmung -> Norm: 35-45 mmHg" />
+
+      <label for="bz">BZ (mg/dl):</label>
+      <input type="number" id="bz" min="0" placeholder="z.B. 110" />
+    </div>
+
+    <div class="section-group" aria-label="Intubation">
+      <h3>Intubation</h3>
+
+      <label for="intubiert">Intubiert</label>
+      <select id="intubiert">
+        <option value="" selected disabled hidden>Bitte auswählen...</option>
+        <option value="Ja">Ja</option>
+        <option value="Nein">Nein</option>
+
+      </select>
+
+
+      <label for="mitwasintubiert">Mit was wurde er Intubiert</label>
+      <select id="mitwasintubiert">
+        <option value="" selected disabled hidden>Bitte auswählen...</option>
+        <option value="Guedeltubus">Guedeltubus</option>
+        <option value="Endotrachealtubus">Endotrachealtubus</option>
+      </select>
+      
+        <label for="dauerintubiert">Falls ja, wann wurde die Intubation gemacht</label>
+        <input type="text" id="dauerintubiert" min="0" placeholder="z.B. 12:34" />
+      </div>
+
+      <div class="section-group" aria-label="Beatmung">
+        <h3>Beatmung</h3>
+
+        <label for="mitwasbeatmet">Mit was wurde er Beatmet</label>
+        <select id="mitwasbeatmet">
+          <option value="" selected disabled hidden>Bitte auswählen...</option>
+          <option value="NBR Maske">NBR Maske</option>
+          <option value="BVM Beatmung">BVM Beatmung</option>
+          <option value="Nasenbrille">Nasenbrille</option>
+        </select>
+
+        <label for="angabeliter">Mit wie viel Liter /min</label>
+        <input type="number" id="angabeliter" min="0" placeholder="z.B. 15L" />
+
+       </div> 
+    <div class="section-group" aria-label="SK 1-4 und Reanimation">
+      <h3>SK 1-4 / Reanimation</h3>
+
+      <label for="sk">SK:</label>
+      <select id="sk" onchange="setSKColor(this)">
+        <option value="" selected disabled hidden>Bitte auswählen...</option>
+        <option value="Rot">Rot</option>
+        <option value="Gelb">Gelb</option>
+        <option value="Grün">Grün</option>
+        <option value="Schwarz">Schwarz</option>
+        <option value="Blau">Blau</option>
+      </select>
+      
+      <label for="rea">Rea pflichtig?</label>
+      <select id="rea">
+        <option value="" selected disabled hidden>Bitte auswählen...</option>
+        <option value="Ja">Ja</option>
+        <option value="Nein">Nein</option>
+
+      </select>
+
+      <label for="reaDauer">Falls ja, wie lange? (Minuten)</label>
+      <input type="number" id="reaDauer" min="0" placeholder="z.B. 10" />
+
+      <label for="vorTransport">Vor Transport</label>
+      <textarea id="vorTransport" placeholder="Besondere Maßnahmen vor Transport..."></textarea>
+    </div>
+
+    <div class="section-group">
+      <h3>Verletzungsmuster</h3>
+    
+<div class="section-group">
+  <h3>Kopf</h3>
+  <div id="kopf-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('kopf-container')">+ Verletzung hinzufügen</button>
+</div>
+
+<div class="section-group">
+  <h3>Linker Arm</h3>
+  <div id="larm-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('larm-container')">+ Verletzung hinzufügen</button>
+</div>
+
+<div class="section-group">
+  <h3>Rechter Arm</h3>
+  <div id="rarm-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('rarm-container')">+ Verletzung hinzufügen</button>
+</div>
+
+<div class="section-group">
+  <h3>Linkes Bein</h3>
+  <div id="lbein-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('lbein-container')">+ Verletzung hinzufügen</button>
+</div>
+
+<div class="section-group">
+  <h3>Rechtes Bein</h3>
+  <div id="rbein-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('rbein-container')">+ Verletzung hinzufügen</button>
+</div>
+
+<div class="section-group">
+  <h3>Thorax</h3>
+  <div id="thorax-container">
+    <div class="select-item">
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>(Spannungs)pneumothorax</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" onclick="addInjury('thorax-container')">+ Verletzung hinzufügen</button>
+</div>
+    </div>
+
+    <div class="section-group" aria-label="Test">
+      <h3>Weite Angaben</h3>
+
+    <label for="unfallhergang">Unfallhergang:</label>
+    <textarea id="unfallhergang" placeholder="Beschreibe den Unfallhergang..."></textarea>
+  </div>
+
+    <div class="section-group" aria-label="medis">
+      <h3>Gegebene Medikamente:</h3>
+      <div id="medList">
+      </div>
+      <textarea id="anderemedis" placeholder="Falls es noch andere Medikamte gibt die hier nicht aufgelistet sind."></textarea>
+    </div>
+    
+    <div class="section-group" aria-label="flüssigkeit">
+      <h3>Gegebene Flüssigkeit:</h3>
+      <div id="fluidList"></div>
+  </div>
+
+  <div class="section-group" aria-label="cabcde">
+    <h3>xABCDE-Schema:</h3>
+
+    <label for="x">x (Kritische Blutungen):</label>
+    <textarea id="c" placeholder="z.B. Keine aktiven Blutungen"></textarea>
+
+    <label for="a">A (Atemwege):</label>
+    <textarea id="a" placeholder="z.B. Atemwege frei, kein Fremdkörper"></textarea>
+
+    <label for="b">B (Atmung):</label>
+    <textarea id="b" placeholder="z.B. Regelmäßige Atmung, 16/min"></textarea>
+
+    <label for="c2">C (Kreislauf):</label>
+    <textarea id="c2" placeholder="z.B. Puls 90, Blutdruck 120/80"></textarea>
+
+    <label for="d">D (Neurologisch):</label>
+    <textarea id="d" placeholder="z.B. Wach, ansprechbar"></textarea>
+
+    <label for="e">E (Erweitert):</label>
+    <textarea id="e" placeholder="z.B. Pupillen isokor, reagibel"></textarea>
+    <label for="pupillen">Pupillenstatus:</label>
+
+    <select id="pupillen">
+      <option value="" selected disabled hidden>Bitte auswählen...</option>   
+      <option value="Isokor">Isokor</option>
+      <option value="Anisokor">Anisokor</option>
+      <option value="Nicht beurteilbar">Nicht beurteilbar</option>
+    </select>
+    </div>
+
+    <div class="section-group" aria-label="samper">
+    <h3>SAMPLER (+S):</h3>
+
+    <label for="s">S - Symptome:</label>
+    <textarea id="s" placeholder="z.B. Schmerzen im linken Arm"></textarea>
+
+    <label for="allergien">A - Allergien:</label>
+    <textarea id="allergien" placeholder="z.B. Penicillin"></textarea>
+
+    <label for="medikamente">M - Medikamente:</label>
+    <textarea id="medikamente" placeholder="z.B. Blutdrucksenker"></textarea>
+
+    <label for="vorerkrankungen">P - Vorerkrankungen:</label>
+    <textarea id="vorerkrankungen" placeholder="z.B. Diabetes mellitus Typ 2"></textarea>
+
+    <label for="letztes">L - Letzte(s):</label>
+    <textarea id="letztes" placeholder="z.B. Letzte Mahlzeit 3 Stunden vorher"></textarea>
+
+    <label for="risiko">R - Risikofaktoren:</label>
+    <textarea id="risiko" placeholder="z.B. Raucher"></textarea>
+
+      </div>
+
+    <div class="section-group" aria-label="sonstiges">
+      <h3>Sonstiges:</h3>
+    
+
+      <label for="sonstiges">Sonstiges:</label>
+      <textarea id="sonstiges" placeholder="Weitere wichtige Informationen..."></textarea>
+
+      <label for="noflow">NoFlow Zeit:</label>
+      <textarea id="noflow" placeholder="Gebe die Zeit an die er nicht unter REA Maßnahmen stand"></textarea>
+
+    </div>
+    <div>
+
+      <div class="section-group" aria-label="zeitstempel">
+        <h3>Zeitstempel:</h3>
+
+      <label for="unfallzeitvoll">Zeitstempel:</label>
+      <input type="text" id="unfallzeitvoll" placeholder="Datum + Uhrzeit erscheinen hier" readonly>
+
+      <button type="button" 
+      onclick="setDateTimeToField()" 
+      style="background-color: #05420d; color: white; border-radius: 8px; padding: 1rem 1rem;">
+⏱ Jetzt eintragen
+</button>
+
+      
+      <script>
+      function setDateTimeToField() {
+        const now = new Date();
+        const datum = now.toLocaleDateString("de-DE");
+        const zeit = now.toLocaleTimeString("de-DE", { hour12: false });
+      
+        // schreibt den Wert ins Input-Feld
+        document.getElementById("unfallzeitvoll").value = `${datum} ${zeit}`;
+      }
+      </script>
+      
+    <button type="button" onclick="generateOutput()">Übergabe generieren</button>
+    <button type="button" onclick="resetForm()" style="background-color: #b81515;">Zurücksetzen</button>
+  </form> <!-- Am Ende DEINES FORMULARS – direkt vor dem schließenden </form> -->
+  <button id="submitDiscord" type="button" style="
+    background-color: #28a745;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 1rem;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    margin-top: 1rem;
+    cursor: pointer;
+  ">
+    📤 Absenden 
+  </button>
+  
+</div>
+
+
+  <div id="output" aria-live="polite"></div>
+
+  <button id="copyBtn" type="button">
+  📋 Text kopieren
+</button>
+
+<!-- dein Output Feld -->
+<pre id="output"></pre>
+
+
+<script>
+function copyOutput() {
+  const outputEl = document.getElementById("output");
+  const text = outputEl.innerText || outputEl.textContent;
+
+  if (!text.trim()) {
+    alert("⚠️ Kein Text vorhanden zum Kopieren!");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => {
+      alert("✅ Text wurde in die Zwischenablage kopiert!");
+    })
+    .catch(err => {
+      console.error("Fehler beim Kopieren:", err);
+      alert("❌ Kopieren nicht möglich.");
+    });
+}
+
+document.getElementById("copyBtn").addEventListener("click", copyOutput);
+</script>
+
+
+  <script>
+    function calculateAge(dob) {
+      if (!dob) return "Unbekannt";
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const m = today.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      return age + " Jahre";
+    }
+
+  const unfallhergang = document.getElementById("unfallhergang");
+  const ereignisse = document.getElementById("ereignisse");
+
+  // Synchronisation: wenn eins geändert wird, wird das andere angepasst
+  unfallhergang.addEventListener("input", () => {
+    ereignisse.value = unfallhergang.value;
+  });
+
+  ereignisse.addEventListener("input", () => {
+    unfallhergang.value = ereignisse.value;
+  });
+
+    function setSKColor(select) {
+  const colorMap = {
+    "Rot": "#dc3545",
+    "Gelb": "#ffc107",
+    "Grün": "#28a745",
+    "Schwarz": "#343a40",
+    "Blau": "#007bff",
+    "nochauswählen": "#007BFF"
+  };
+
+  const selectedValue = select.value;
+  const selectedColor = colorMap[selectedValue] || "#ffffff";
+
+  select.style.backgroundColor = selectedColor;
+  select.style.color = (selectedValue === "Gelb" || selectedValue === "Blau") ? "#000" : "#fff";
+}
+
+
+    function updateAgeDisplay() {
+      const dob = document.getElementById("dob").value;
+      const ageText = calculateAge(dob);
+      document.getElementById("ageDisplay").textContent = dob ? `Alter: ${ageText}` : "";
+    }
+
+    document.getElementById("dob").addEventListener("input", updateAgeDisplay);
+
+    function generateOutput() {
+      const get = id => document.getElementById(id).value.trim();
+      const age = calculateAge(get("dob"));
+
+      // DISCORD BOT
+      
+      const output = `Medizinische Übergabe an das Klinikum
+--------------------------------------
+SK: ${get("sk")}
+Name: ${get("name")}
+Geburtsdatum: ${get("dob")} (Alter: ${age})
+Geschlecht: ${get("gender")}
+Zeitpunkt des Unfalls: ${get("unfallzeit")}
+
+Vitalwerte:
+Puls: ${get("puls")} /min
+RR: ${get("rr")} mmHg
+SpO₂: ${get("spo2")} %
+ETCO₂: ${get("etco2")} mmHg
+BZ: ${get("bz")} mg/dl
+
+Rea pflichtig: ${get("rea")}
+Dauer Reanimation: ${get("reaDauer")} Minuten
+Vor Transport: ${get("vorTransport")}
+
+Unfallhergang:
+${get("unfallhergang")}
+
+xABCDE-Schema:
+x (Kritische Blutungen): ${get("c")}
+A (Atemwege): ${get("a")}
+B (Atmung): ${get("b")}
+C (Kreislauf): ${get("c2")}
+D (Neurologisch): ${get("d")}
+E (Erweitert): ${get("e")}
+Pupillenstatus: ${get("pupillen")}
+
+SAMPLER (+S):
+S - Symptome: ${get("s")}
+A - Allergien: ${get("allergien")}
+M - Medikamente: ${get("medikamente")}
+P - Vorerkrankungen: ${get("vorerkrankungen")}
+L - Letzte(s): ${get("letztes")}
+R - Risikofaktoren: ${get("risiko")}
+
+Gegebene Medikamente:
+${getSelectedMedications()}
+${get("anderemedis")}
+
+Gegebene Flüssigkeiten:
+${getSelectedFluids("fluidList")}
+
+Sonstiges:
+${get("sonstiges")}
+
+Atemwege:
+Wurde er Intubiert - ${get("intubiert")}
+Wenn ja ab wann- ${get("dauerintubiert")} Uhr
+Mit was wurde Intubiert - ${get("mitwasintubiert")} L/min
+
+Beatmung
+Wurde er Beatmung - ${get("mitwasbeatmet")}
+Mit wie viel Liter - ${get("angabeliter")}
+
+NoFlow Zeit:
+${get("noflow")}
+
+
+Verletzungen:
+
+${formatInjuries("kopf-container", "Kopf")}
+${formatInjuries("thorax-container", "Thorax")}
+${formatInjuries("larm-container", "Linker Arm")}
+${formatInjuries("rarm-container", "Rechter Arm")}
+${formatInjuries("lbein-container", "Linkes Bein")}
+${formatInjuries("rbein-container", "Rechtes Bein")}
+
+Status nach Verletzungsmuster:
+${checkFatalInjuries()}
+
+Zeitstempel: ${get("unfallzeitvoll")}
+
+`;
+
+      document.getElementById("output").textContent = output;
+      document.getElementById("output").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetForm() {
+      document.getElementById("handoverForm").reset();
+      document.getElementById("output").textContent = "";
+      document.getElementById("ageDisplay").textContent = "";
+      document.getElementById("sk").style.backgroundColor = "#ffffff";
+document.getElementById("sk").style.color = "#000";
+
+    }
+
+  </script>
+
+
+
+
+<script>
+// Hilfsfunktion: Verletzungen pro Bereich schön formatieren
+function formatInjuries(containerId, label) {
+  const container = document.getElementById(containerId);
+  if (!container) return `${label}:\n- Keine Verletzung\n\n`;
+
+  const items = container.querySelectorAll(".select-item");
+  let result = `${label}:\n`;
+
+  items.forEach(item => {
+    const v = item.querySelector(".verletzung")?.value;
+    const s = item.querySelector(".stufe")?.value;
+    if (v && s) {
+      result += `${v} (${s})\n`;
+    }
+  });
+
+  if (result.trim() === `${label}:`) {
+    result += "- Keine Verletzung\n";
+  }
+
+  return result + "\n";
+}
+
+// Hilfsfunktion: alle Verletzungen einsammeln (für Regel-Check)
+function getInjuries(containerId, label) {
+  const container = document.getElementById(containerId);
+  if (!container) return [];
+  const items = container.querySelectorAll(".select-item");
+  const results = [];
+  items.forEach(item => {
+    const v = item.querySelector(".verletzung")?.value;
+    const s = item.querySelector(".stufe")?.value;
+    if (v && s) {
+      results.push(`${label}: ${v} (${s})`);
+    }
+  });
+  return results;
+}
+
+// Logik: Tod / kritisch / lebt bestimmen
+function checkFatalInjuries() {
+  const all = [
+    ...getInjuries("kopf-container", "Kopf"),
+    ...getInjuries("thorax-container", "Thorax"),
+    ...getInjuries("larm-container", "Linker Arm"),
+    ...getInjuries("rarm-container", "Rechter Arm"),
+    ...getInjuries("lbein-container", "Linkes Bein"),
+    ...getInjuries("rbein-container", "Rechtes Bein")
+  ];
+
+  let headInjuries = all.filter(v => v.includes("Kopf"));
+  let fatal = false;
+  let critical = false;
+
+  // Regeln Kopf
+  headInjuries.forEach(v => {
+    if (v.includes("Ballistisches Trauma (Groß)") || v.includes("Avulsion (Groß)")) {
+      fatal = true; // sofort tot
+    }
+    if (v.includes("Avulsion (Mittel)")) {
+      fatal = true; // sofort tot
+    }
+    if (v.includes("Ballistisches Trauma (Mittel)")) {
+      if (headInjuries.some(x => x.includes("Avulsion (Mittel)"))) {
+        fatal = true; // BT Mittel + AV Mittel → tot
+      } else {
+        critical = true; // kritisch
+      }
+    }
+  });
+
+  // Regeln Körper
+  const bodyInjuries = all.filter(v => !v.includes("Kopf"));
+  const bigInjuries = bodyInjuries.filter(v => v.includes("(Groß)"));
+  const midInjuries = bodyInjuries.filter(v => v.includes("(Mittel)"));
+
+  if (bigInjuries.length >= 3) fatal = true;
+  if (bigInjuries.length >= 2) fatal = true;
+  if (bigInjuries.length >= 1 && midInjuries.length >= 1) fatal = true;
+
+  if (fatal) return "⚠️ Patient ist tot (nach Verletzungsmuster).";
+  if (critical) return "‼️ Patient kritisch – Überleben nur bei sofortiger Versorgung. (Nach 5min Med. Versorgung)";
+  return "✅ Patient lebt (nach aktuellem Verletzungsmuster).";
+}
+
+
+
+// WEBSIDE
+
+
+
+function generateOutput() {
+  const get = id => document.getElementById(id).value.trim();
+  const age = calculateAge(get("dob"));
+  
+  let output = `Medizinische Übergabe an das Klinikum
+--------------------------------------
+SK: ${get("sk")}
+Name: ${get("name")}
+Geburtsdatum: ${get("dob")} (Alter: ${age})
+Geschlecht: ${get("gender")}
+Zeitpunkt des Unfalls: ${get("unfallzeit")}
+
+Vitalwerte:
+Puls: ${get("puls")} /min
+RR: ${get("rr")} mmHg
+SpO₂: ${get("spo2")} %
+ETCO₂: ${get("etco2")} mmHg
+BZ: ${get("bz")} mg/dl
+
+Rea pflichtig: ${get("rea")}
+Dauer Reanimation: ${get("reaDauer")} Minuten
+Vor Transport: ${get("vorTransport")}
+
+Unfallhergang:
+${get("unfallhergang")}
+
+xABCDE-Schema:
+x (Kritische Blutungen): ${get("c")}
+A (Atemwege): ${get("a")}
+B (Atmung): ${get("b")}
+C (Kreislauf): ${get("c2")}
+D (Neurologisch): ${get("d")}
+E (Erweitert): ${get("e")}
+Pupillenstatus: ${get("pupillen")}
+
+SAMPLER (+S):
+S - Symptome: ${get("s")}
+A - Allergien: ${get("allergien")}
+M - Medikamente: ${get("medikamente")}
+P - Vorerkrankungen: ${get("vorerkrankungen")}
+L - Letzte(s): ${get("letztes")}
+R - Risikofaktoren: ${get("risiko")}
+
+Gegebene Medikamente:
+${getSelectedMedications()}
+${get("anderemedis")}
+
+Gegebene Flüssigkeiten:
+${getSelectedFluids("fluidList")}
+
+Sonstiges:
+${get("sonstiges")}
+
+Atemwege:
+Wurde er Intubiert - ${get("intubiert")}
+Wenn ja ab wann- ${get("dauerintubiert")} Uhr
+Mit was wurde Intubiert - ${get("mitwasintubiert")} L/min
+
+Beatmung
+Wurde er Beatmung - ${get("mitwasbeatmet")}
+Mit wie viel Liter - ${get("angabeliter")}
+
+NoFlow Zeit:
+${get("noflow")}
+
+
+Verletzungen:
+
+${formatInjuries("kopf-container", "Kopf")}
+${formatInjuries("thorax-container", "Thorax")}
+${formatInjuries("larm-container", "Linker Arm")}
+${formatInjuries("rarm-container", "Rechter Arm")}
+${formatInjuries("lbein-container", "Linkes Bein")}
+${formatInjuries("rbein-container", "Rechtes Bein")}
+
+Status nach Verletzungsmuster:
+${checkFatalInjuries()}
+
+Zeitstempel: ${get("unfallzeitvoll")}
+`;
+
+  document.getElementById("output").textContent = output;
+  document.getElementById("output").scrollIntoView({ behavior: "smooth" });
+}
+
+async function sendToDiscord() {
+  const output = document.getElementById("output").textContent;
+
+  if (!output || output.trim() === "") {
+    alert("❗ Bitte zuerst auf 'Übergabe generieren' klicken.");
+    return;
+  }
+
+  const webhookURL = "https://discord.com/api/webhooks/1403141136910127155/KBQQwDAjxG6PKXLGi1xWVw7u-ACcIZVB57W_uG_LYqYwYqQhYQcgIjGFV0yRC-7xdeXX";
+
+  const embed = {
+    title: "🚑 Medizinische Übergabe",
+    description: output,
+    color: 0x007BFF,
+    timestamp: new Date().toISOString()
+  };
+
+  try {
+    await fetch(webhookURL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ embeds: [embed] })
+    });
+    // alert("✅ Übergabe erfolgreich an Discord gesendet.");
+  } catch (error) {
+    // alert("❌ Fehler beim Senden an Discord.");
+    console.error("Webhook Fehler:", error);
+  }
+}
+
+document.getElementById("submitDiscord").addEventListener("click", sendToDiscord);
+
+
+
+</script>
+
+  </script>
+
+  <script>
+
+
+// Medikamente in HTML einfügen
+const medListContainer = document.getElementById("medList");
+medications.forEach((med, index) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "med-item";
+  wrapper.innerHTML = `
+    <input type="checkbox" id="med_${index}" data-med="${med}">
+    <label for="med_${index}">${med}</label>
+    <input type="number" min="1" value="1" disabled>
+  `;
+  medListContainer.appendChild(wrapper);
+});
+
+// Aktivieren/Deaktivieren der Mengenfelder
+medListContainer.addEventListener("change", (e) => {
+  if (e.target.type === "checkbox") {
+    const qtyInput = e.target.closest(".med-item").querySelector('input[type="number"]');
+    qtyInput.disabled = !e.target.checked;
+  }
+});
+
+// Checkboxen + Mengenfelder erstellen
+function createFluidList(containerId, items) {
+  const container = document.getElementById(containerId);
+  items.forEach((item, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "select-item";
+    wrapper.innerHTML = `
+      <input type="checkbox" id="${containerId}_${index}" data-name="${item}">
+      <label for="${containerId}_${index}">${item}</label>
+      <input type="number" min="1" value="1" disabled>
+    `;
+    container.appendChild(wrapper);
+  });
+
+  // Menge aktivieren/deaktivieren
+  container.addEventListener("change", (e) => {
+    if (e.target.type === "checkbox") {
+      const qtyInput = e.target.closest(".select-item").querySelector('input[type="number"]');
+      qtyInput.disabled = !e.target.checked;
+    }
+  });
+}
+
+// Ausgewählte Flüssigkeiten + Gesamtmenge
+function getSelectedFluids(containerId) {
+  const container = document.getElementById(containerId);
+  const selected = [];
+  let totalMl = 0;
+
+  container.querySelectorAll(".select-item").forEach(item => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    const qty = parseInt(item.querySelector('input[type="number"]').value) || 0;
+
+    if (checkbox.checked) {
+      const name = checkbox.dataset.name;
+      selected.push(`${name} ×${qty}`);
+
+      const match = name.match(/(\d+)\s*ml/i);
+      if (match) {
+        totalMl += parseInt(match[1]) * qty;
+      }
+    }
+  });
+
+  let result = selected.length ? selected.join(", ") : "Keine";
+  if (totalMl > 0) {
+    result += `\nGesamt: ${totalMl}ml`;
+  }
+  return result;
+}
+
+// Liste befüllen
+createFluidList("fluidList", fluids);
+
+// Medikamentenliste (na)
+const naMeds = [
+  "Fentanyl",
+  "Morphium"
+];
+
+// Funktion zum Erstellen der Checkboxen + Mengenfelder
+function createmedList(containerId, items) {
+  const container = document.getElementById(containerId);
+  items.forEach((item, index) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "select-item";
+    wrapper.innerHTML = `
+      <input type="checkbox" id="${containerId}_${index}" data-name="${item}">
+      <label for="${containerId}_${index}">${item}</label>
+      <input type="number" min="1" value="1" disabled>
+    `;
+    container.appendChild(wrapper);
+  });
+
+  container.addEventListener("change", (e) => {
+    if (e.target.type === "checkbox") {
+      const qtyInput = e.target.closest(".select-item").querySelector('input[type="number"]');
+      qtyInput.disabled = !e.target.checked;
+    }
+  });
+}
+
+// Accordion-Logik
+document.querySelectorAll(".accordion-header").forEach(button => {
+  button.addEventListener("click", () => {
+    const content = button.nextElementSibling;
+    content.style.display = (content.style.display === "block") ? "none" : "block";
+  });
+});
+
+// Liste befüllen
+createmedList("namedList", naMeds);
+
+function addInjury(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const newItem = document.createElement("div");
+  newItem.className = "select-item";
+  newItem.innerHTML = `
+    <select class="verletzung">
+      <option value="">Bitte wählen</option>
+      <option>Ballistisches Trauma</option>
+      <option>Avulsion</option>
+      <option>Schnittwunden</option>
+      <option>Quetschverletzung</option>
+      <option>Risswunde</option>
+      <option>(Spannungs)pneumothorax</option>
+      <option>Fraktur</option>
+    </select>
+    <select class="stufe">
+      <option value="">Stufe</option>
+      <option>Geringfügig</option>
+      <option>Mittel</option>
+      <option>Groß</option>
+    </select>
+  `;
+  container.appendChild(newItem);
+}
+
+function getInjuries(containerId, label) {
+  const container = document.getElementById(containerId);
+  const items = container.querySelectorAll(".select-item");
+  const results = [];
+  items.forEach(item => {
+    const v = item.querySelector(".verletzung").value;
+    const s = item.querySelector(".stufe").value;
+    if (v && s) {
+      results.push(`${label}: ${v} (${s})`);
+    }
+  });
+  return results;
+}
+
+
+function formatInjuries(containerId, label) {
+  const container = document.getElementById(containerId);
+  const items = container.querySelectorAll(".select-item");
+  let result = `${label}:\n`;
+
+  items.forEach(item => {
+    const v = item.querySelector(".verletzung").value;
+    const s = item.querySelector(".stufe").value;
+    if (v && s) {
+      result += `${v} (${s})\n`;
+    }
+  });
+
+  return result.trim() ? result + "\n\n" : `${label}:\n- Keine Verletzung\n\n`;
+}
+
+import { neon } from '@netlify/neon';
+const sql = neon(); // automatically uses env NETLIFY_DATABASE_URL
+const [post] = await sql`SELECT * FROM posts WHERE id = ${postId}`;
+
+  </script>
+</div>
+
+<script>
+  // Medikamente
+  const medications = [
+    "Suprarenin", "Atropin", "Novalgin", "Glucose",
+    "Ketanest", "Urapidil", "ASS", "Midazolam",
+    "Tranexamsäure", "Heparin", "Nitroglycerin", "Vormex", "Naloxon"
+  ];
+  
+  function createMedList(containerId, items) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = ""; // sauber starten
+    items.forEach((item, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "med-item";
+      wrapper.innerHTML = `
+        <input type="checkbox" id="${containerId}_${index}" data-med="${item}">
+        <label for="${containerId}_${index}">${item}</label>
+        <input type="number" min="1" value="1" disabled>
+      `;
+      container.appendChild(wrapper);
+    });
+  
+    container.addEventListener("change", (e) => {
+      if (e.target.type === "checkbox") {
+        const qtyInput = e.target.closest(".med-item").querySelector('input[type="number"]');
+        qtyInput.disabled = !e.target.checked;
+      }
+    });
+  }
+  
+  // Flüssigkeiten
+  const fluids = ["500ml NaCl","1L NaCl","100ml Blut","250ml Blut","500ml Blut","750ml Blut","1000ml Blut"];
+  function createFluidList(containerId, items) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    items.forEach((item, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "select-item";
+      wrapper.innerHTML = `
+        <input type="checkbox" id="${containerId}_${index}" data-name="${item}">
+        <label for="${containerId}_${index}">${item}</label>
+        <input type="number" min="1" value="1" disabled>
+      `;
+      container.appendChild(wrapper);
+    });
+  
+    container.addEventListener("change", (e) => {
+      if (e.target.type === "checkbox") {
+        const qtyInput = e.target.closest(".select-item").querySelector('input[type="number"]');
+        qtyInput.disabled = !e.target.checked;
+      }
+    });
+  }
+  
+  // Injuries dynamisch hinzufügen
+  function addInjury(containerId) {
+    const container = document.getElementById(containerId);
+    const newItem = document.createElement("div");
+    newItem.className = "select-item";
+    newItem.innerHTML = `
+      <select class="verletzung">
+        <option value="">Bitte wählen</option>
+        <option>Ballistisches Trauma</option>
+        <option>Avulsion</option>
+        <option>Schnittwunden</option>
+        <option>Quetschverletzung</option>
+        <option>Risswunde</option>
+        <option>(Spannungs)pneumothorax</option>
+        <option>Fraktur</option>
+      </select>
+      <select class="stufe">
+        <option value="">Stufe</option>
+        <option>Geringfügig</option>
+        <option>Mittel</option>
+        <option>Groß</option>
+      </select>
+    `;
+    container.appendChild(newItem);
+  }
+  
+  // Injuries formatieren für Output
+  function formatInjuries(containerId, label) {
+    const container = document.getElementById(containerId);
+    const items = container.querySelectorAll(".select-item");
+    let result = `${label}:\n`;
+    items.forEach(item => {
+      const v = item.querySelector(".verletzung")?.value;
+      const s = item.querySelector(".stufe")?.value;
+      if (v && s) result += `${v} (${s})\n`;
+    });
+    if(result.trim() === `${label}:`) result += "- Keine Verletzung\n";
+    return result + "\n";
+  }
+  
+  // Ausgewählte Medikamente / Flüssigkeiten auslesen
+  function getSelectedMedications() {
+    const container = document.getElementById("medList");
+    const selected = [];
+    container.querySelectorAll(".med-item").forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      const qty = item.querySelector('input[type="number"]').value;
+      if (checkbox.checked) selected.push(`${checkbox.dataset.med} ×${qty}`);
+    });
+    return selected.length ? selected.join(", ") : "Keine";
+  }
+  
+  function getSelectedFluids(containerId) {
+    const container = document.getElementById(containerId);
+    const selected = [];
+    container.querySelectorAll(".select-item").forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      const qty = item.querySelector('input[type="number"]').value;
+      if (checkbox.checked) selected.push(`${checkbox.dataset.name} ×${qty}`);
+    });
+    return selected.length ? selected.join(", ") : "Keine";
+  }
+  
+  // Initialisierung beim Laden
+  window.addEventListener("DOMContentLoaded", () => {
+    createMedList("medList", medications);
+    createFluidList("fluidList", fluids);
+  });
+  
+
+  function getSelectedFluids(containerId) {
+  const container = document.getElementById(containerId);
+  const selected = [];
+  const totals = {}; // zum Summieren nach Typ
+
+  container.querySelectorAll(".select-item").forEach(item => {
+    const checkbox = item.querySelector('input[type="checkbox"]');
+    let qty = parseInt(item.querySelector('input[type="number"]').value) || 0;
+    if (checkbox.checked) {
+      const name = checkbox.dataset.name; // z.B. "500ml Blut"
+      selected.push(`${name} ×${qty}`);
+
+      // Milliliter extrahieren
+      const match = name.match(/(\d+)\s*ml/i);
+      if (match) {
+        const ml = parseInt(match[1]) * qty;
+        const type = name.replace(/^\d+\s*ml\s*/i, ""); // z.B. "Blut"
+        if (!totals[type]) totals[type] = 0;
+        totals[type] += ml;
+      }
+    }
+  });
+
+  let result = selected.length ? selected.join(", ") : "Keine";
+
+  // Gesamt pro Typ hinzufügen
+  if (Object.keys(totals).length > 0) {
+    result += "\nGesamt:";
+    for (const [type, ml] of Object.entries(totals)) {
+      if (ml >= 1000) {
+        const l = (ml / 1000).toFixed(1);
+        result += ` ${l}L ${type}`;
+      } else {
+        result += ` ${ml}ml ${type}`;
+      }
+    }
+  }
+
+  return result;
+}
+
+  </script>
+  
+
+</body>
+</html>

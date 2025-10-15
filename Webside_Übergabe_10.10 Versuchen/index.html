@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startseite</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src=\script.js\></script>
+</head>
+<body>
+  <h4>🩺 Einsatz-Tools</h4>
+  <nav>
+    <a href="Übergabe.html">Übergabe</a>
+    <a href="stoppuhr.html">Stoppuhr</a>
+    <a href="dmo.html">DMO Listen</a>
+    <a href="parkord.html">Parkordnung</a>
+    <a href="danweisung.html">Dienstanweisungen</a>
+    <a href="devtest.html">Dev Test</a>
+  </nav>
+  <main>
+    <h2>Willkommen!</h2>
+    <p>Wähle oben ein Tool aus, um zu starten.</p>
+  </main>
+
+  <div id="clock">00:00:00</div>
+  <div id="date">TT.MM.JJJJ</div>
+
+  <script>
+      function updateClock() {
+          const now = new Date();
+
+          // Uhrzeit formatieren
+          let hours = now.getHours().toString().padStart(2, '0');
+          let minutes = now.getMinutes().toString().padStart(2, '0');
+          let seconds = now.getSeconds().toString().padStart(2, '0');
+
+          // Datum formatieren
+          let day = now.getDate().toString().padStart(2, '0');
+          let month = (now.getMonth() + 1).toString().padStart(2, '0'); // Monate 0-11
+          let year = now.getFullYear();
+
+          // Inhalte aktualisieren
+          document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+          document.getElementById('date').textContent = `${day}.${month}.${year}`;
+      }
+
+      // Update jede Sekunde
+      setInterval(updateClock, 1000);
+      updateClock(); // sofort aktualisieren
+  </script>
+
+</body>
+</html>
